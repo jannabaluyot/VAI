@@ -1,4 +1,4 @@
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 
 const GEMINI_KEY = process.env.EXPO_PUBLIC_GEMINI_KEY;
 const GEMINI_URL =
