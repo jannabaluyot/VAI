@@ -1,7 +1,7 @@
 import { CameraCapturedPicture, CameraView, useCameraPermissions } from 'expo-camera';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function CameraScreen() {
   const router = useRouter();
@@ -11,7 +11,11 @@ export default function CameraScreen() {
 
   if (!permission) {
     // Permission status is still loading
-    return <View style={styles.container} />;
+    return (
+      <View style={styles.centered}>
+        <ActivityIndicator size="large" color="#2E5BBA" />
+      </View>
+    );
   }
 
   if (!permission.granted) {
@@ -48,6 +52,7 @@ export default function CameraScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
+  centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   camera: { flex: 1 },
   captureButton: {
     position: 'absolute',
