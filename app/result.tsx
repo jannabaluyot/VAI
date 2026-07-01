@@ -1,6 +1,6 @@
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { analyzeImage, imageToBase64 } from '../lib/gemini';
 
 type Analysis = {
@@ -28,6 +28,7 @@ Respond ONLY with valid JSON in this exact shape, no extra text:
 
 export default function ResultScreen() {
   const { photoUri } = useLocalSearchParams<{ photoUri: string }>();
+  const router = useRouter();
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -90,6 +91,10 @@ export default function ResultScreen() {
 
       <Text style={styles.sectionTitle}>Recommendations</Text>
       <Text style={styles.bodyText}>{analysis!.recommendations}</Text>
+
+      <TouchableOpacity style={styles.retakeButton} onPress={() => router.push('/')}>
+        <Text style={styles.retakeButtonText}>Analyze Another Photo</Text>
+      </TouchableOpacity>
     </ScrollView>
   );
 }
@@ -109,4 +114,12 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 18, fontWeight: 'bold', marginTop: 16, color: '#1F2A44' },
   listItem: { fontSize: 15, marginTop: 4, color: '#2B2F38' },
   bodyText: { fontSize: 15, marginTop: 4, color: '#2B2F38' },
+  retakeButton: {
+    backgroundColor: '#2E5BBA',
+    padding: 14,
+    borderRadius: 8,
+    marginTop: 24,
+    alignItems: 'center',
+  },
+  retakeButtonText: { color: '#fff', fontWeight: 'bold' },
 });
